@@ -12,16 +12,16 @@
   <meta property="og:url" content="https://consulmsk.ru/cases.html" />
   <meta property="og:title" content="Кейсы — юридическая компания «Алиев и партнеры»" />
   <meta property="og:description" content="Примеры дел юридической компании «Алиев и партнеры» в Москве." />
-  <meta property="og:image" content="https://consulmsk.ru/assets/emblem.png?v=20261126g" />
+  <meta property="og:image" content="https://consulmsk.ru/assets/emblem.png?v=20261202a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261126g" />
+  <link rel="stylesheet" href="styles.css?v=20261202a" />
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Алиев и партнеры — на главную">
-      <img src="assets/emblem.svg?v=20261126g" alt="" class="brand-mark" width="40" height="40" />
+      <img src="assets/emblem.svg?v=20261202a" alt="" class="brand-mark" width="40" height="40" />
       <span class="brand-name"><span class="brand-kind">юридическая компания</span><span class="brand-title">АЛИЕВ И ПАРТНЕРЫ</span></span>
     </a>
     <nav class="nav" aria-label="Основная навигация">
@@ -54,8 +54,20 @@
     </section>
 
     <section class="cases">
+      <div class="case-filters" data-case-filters role="group" aria-label="Фильтр кейсов">
+        <button class="case-filter is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button class="case-filter" type="button" data-filter="banki" aria-pressed="false">Банки</button>
+        <button class="case-filter" type="button" data-filter="potrebiteli" aria-pressed="false">Потребители</button>
+        <button class="case-filter" type="button" data-filter="avto" aria-pressed="false">Авто</button>
+        <button class="case-filter" type="button" data-filter="bankrotstvo" aria-pressed="false">Банкротство</button>
+        <button class="case-filter" type="button" data-filter="podryad" aria-pressed="false">Подряд</button>
+        <button class="case-filter" type="button" data-filter="posobiya" aria-pressed="false">Пособия</button>
+        <button class="case-filter" type="button" data-filter="pensiya" aria-pressed="false">Пенсия</button>
+        <button class="case-filter" type="button" data-filter="trud" aria-pressed="false">Труд</button>
+      </div>
       
-      <article class="case-study">
+      
+      <article class="case-study" data-cat="banki">
         <span class="case-tag">115-ФЗ · Банковские споры</span>
         <h3>Признание незаконной блокировки счёта по 115-ФЗ и взыскание убытков с банка</h3>
         <div class="case-block">
@@ -81,7 +93,7 @@
         </div>
         <p class="case-result">Итог: клиент восстановил доступ к счёту и компенсировал убытки, вызванные незаконными действиями банка.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="potrebiteli">
         <span class="case-tag">Защита прав потребителей</span>
         <h3>Взыскание стоимости товара, неустойки и штрафа с продавца бытовой техники</h3>
         <div class="case-block">
@@ -109,7 +121,7 @@
         </div>
         <p class="case-result">Итог: взыскана стоимость товара, купленного на Wildberries, а также неустойка, штраф и судебные расходы.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="avto">
         <span class="case-tag">Хранение транспортных средств · Апелляция</span>
         <h3>Отмена взыскания платы за хранение задержанного автомобиля</h3>
         <div class="case-block">
@@ -135,7 +147,7 @@
         </div>
         <p class="case-result">Итог: взыскание платы за хранение автомобиля за период после окончания производства по делу отменено — апелляционный суд принял новое решение.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="bankrotstvo">
         <span class="case-tag">Банкротство · Конкурсная масса</span>
         <h3>Пополнение конкурсной массы за счёт доли супруга должника</h3>
         <div class="case-block">
@@ -161,7 +173,7 @@
         </div>
         <p class="case-result">Итог: конкурсная масса пополнена на 1,17 млн рублей, требования кредитора удовлетворены в полном объёме.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="podryad">
         <span class="case-tag">Договорные споры · Подряд</span>
         <h3>Отказ во взыскании с подрядчика 2,86 млн рублей по договору отделочных работ</h3>
         <div class="case-block">
@@ -188,7 +200,7 @@
         </div>
         <p class="case-result">Итог: с подрядчика не взыскано 2,86 млн рублей — суд подтвердил, что работы выполнены на сумму больше оплаченной, а просрочка вызвана действиями заказчика.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="posobiya">
         <span class="case-tag">Социальные пособия · Семья</span>
         <h3>Пособие на детей в размере 100% прожиточного минимума: перерасчёт через суд</h3>
         <div class="case-block">
@@ -214,7 +226,7 @@
         </div>
         <p class="case-result">Итог: семья получила пособие в полном размере — 100 % прожиточного минимума на троих детей вместо 50 %, с перерасчётом и доплатой за прошлый период.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="pensiya">
         <span class="case-tag">Пенсионные споры · Трудовой стаж</span>
         <h3>Досрочная пенсия: апелляция отменила отказ из-за ошибок в трудовой книжке</h3>
         <div class="case-block">
@@ -240,7 +252,7 @@
         </div>
         <p class="case-result">Итог: период работы в колхозе зачтён в страховой стаж, и клиентка получила досрочную пенсию — несмотря на ошибки работодателя в трудовой книжке.</p>
       </article>
-      <article class="case-study">
+      <article class="case-study" data-cat="trud">
         <span class="case-tag">Трудовые споры · Восстановление</span>
         <h3>Восстановление на работе после сокращения: гарантия для матери ребёнка-инвалида</h3>
         <div class="case-block">
@@ -272,7 +284,7 @@
 
   <footer class="site-footer">
     <div class="footer-brand">
-      <img src="assets/emblem.svg?v=20261126g" alt="Эмблема «Алиев и партнеры»" width="48" height="48" />
+      <img src="assets/emblem.svg?v=20261202a" alt="Эмблема «Алиев и партнеры»" width="48" height="48" />
       <div>
         <span class="footer-kind">юридическая компания</span><strong>АЛИЕВ И ПАРТНЕРЫ</strong>
         <p>Москва · с 2011 года</p>
@@ -287,7 +299,7 @@
     <p class="footer-legal">© <span data-year></span> Алиев и партнеры. Информация на сайте не является публичной офертой.</p>
   </footer>
 
-  <script src="config.js?v=20261126g"></script>
-  <script src="script.js?v=20261126g"></script>
+  <script src="config.js?v=20261202a"></script>
+  <script src="script.js?v=20261202a"></script>
 </body>
 </html>

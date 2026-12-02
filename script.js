@@ -390,3 +390,45 @@ if (fabHiders.length && "IntersectionObserver" in window) {
   );
   fabHiders.forEach((element) => fabObserver.observe(element));
 }
+
+/* Cases filter */
+const caseFilters = document.querySelector("[data-case-filters]");
+if (caseFilters) {
+  const caseCards = Array.from(document.querySelectorAll(".case-study"));
+  const filterButtons = Array.from(caseFilters.querySelectorAll("[data-filter]"));
+
+  const applyCaseFilter = (filter) => {
+    filterButtons.forEach((button) => {
+      const active = button.getAttribute("data-filter") === filter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    caseCards.forEach((card) => {
+      const show = filter === "all" || card.getAttribute("data-cat") === filter;
+      card.hidden = !show;
+      if (show) card.classList.add("is-visible");
+    });
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => applyCaseFilter(button.getAttribute("data-filter")));
+  });
+}
+
+/* Back to top */
+function addBackToTop() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "to-top";
+  button.setAttribute("aria-label", "Наверх");
+  button.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 4.6 19 11.6 17.6 13 13 8.4V20h-2V8.4L6.4 13 5 11.6z"/></svg>';
+  document.body.appendChild(button);
+
+  const toggle = () => button.classList.toggle("is-visible", window.scrollY > 600);
+  toggle();
+  window.addEventListener("scroll", toggle, { passive: true });
+  button.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+addBackToTop();
