@@ -161,7 +161,7 @@ if (form) {
   const messengerButtons = form.querySelectorAll("[data-messenger]");
 
   messengerButtons.forEach((button) => {
-    button.addEventListener("click", async () => {
+    button.addEventListener("click", () => {
       if (!form.reportValidity()) {
         setFormStatus("Заполните обязательные поля и согласие на обработку данных.", "is-error");
         return;
@@ -177,22 +177,34 @@ if (form) {
         return;
       }
 
-      const copied = await copyText(text);
-      window.open(url, "_blank", "noopener,noreferrer");
-
-      if (directChat(channel) && copied) {
-        setFormStatus(
-          "Чат открыт, текст заявки скопирован — вставьте его в сообщение (Ctrl+V) и отправьте.",
-          "is-success"
-        );
-      } else if (copied) {
-        setFormStatus(
-          "Откроется мессенджер с текстом заявки. Выберите чат «Алиев и партнеры» и отправьте сообщение.",
-          "is-success"
-        );
-      } else {
-        setFormStatus("Мессенджер открыт. Отправьте заявку в чат «Алиев и партнеры».", "is-success");
+      const popup = window.open(url, "_blank");
+      if (popup) {
+        popup.opener = null;
       }
+
+      let statusShown = false;
+      const showSuccess = (copied) => {
+        if (statusShown) return;
+        statusShown = true;
+        if (directChat(channel) && copied) {
+          setFormStatus(
+            "Чат открыт, текст заявки скопирован — вставьте его в сообщение (Ctrl+V) и отправьте.",
+            "is-success"
+          );
+        } else if (copied) {
+          setFormStatus(
+            "Откроется мессенджер с текстом заявки. Выберите чат «Алиев и партнеры» и отправьте сообщение.",
+            "is-success"
+          );
+        } else {
+          setFormStatus("Мессенджер открыт. Отправьте заявку в чат «Алиев и партнеры».", "is-success");
+        }
+      };
+
+      copyText(text)
+        .then((copied) => showSuccess(copied))
+        .catch(() => showSuccess(false));
+      window.setTimeout(() => showSuccess(false), 1000);
     });
   });
 }
