@@ -93,6 +93,11 @@ function messengerUrl(channel, text) {
   const encoded = encodeURIComponent(text);
   const max = normalizeHandle(config.max);
 
+  if (channel === "email") {
+    const email = config.email || "juristmsk09@gmail.com";
+    return `mailto:${email}?subject=${encodeURIComponent("Заявка с сайта «Алиев и партнеры»")}&body=${encoded}`;
+  }
+
   if (channel === "max") {
     if (/^https?:\/\//i.test(max)) {
       return max;
@@ -174,6 +179,15 @@ if (form) {
 
       if (!url) {
         setFormStatus("Мессенджер не настроен. Укажите контакт в config.js.", "is-error");
+        return;
+      }
+
+      if (channel === "email") {
+        setFormStatus(
+          "Открываем почтовое приложение. Проверьте текст письма и отправьте его.",
+          "is-success"
+        );
+        window.location.href = url;
         return;
       }
 

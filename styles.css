@@ -353,7 +353,7 @@ body:has(.hero) .site-header:not(.is-scrolled) .menu-toggle span {
   inset: 0;
   background:
     linear-gradient(115deg, rgba(11, 31, 51, 0.45), rgba(11, 31, 51, 0.08)),
-    url("assets/emblem.svg?v=20261203b") 100% 46% / min(96vh, 880px) no-repeat,
+    url("assets/emblem.svg?v=20261203c") 100% 46% / min(96vh, 880px) no-repeat,
     radial-gradient(ellipse at 72% 28%, #2a4d73 0%, var(--navy) 58%);
   transform: scale(1.04);
   animation: heroDrift 18s ease-in-out infinite alternate;
@@ -1056,6 +1056,16 @@ body:has(.hero) .site-header:not(.is-scrolled) .menu-toggle span {
   width: 1.15rem;
   height: 1.15rem;
   flex-shrink: 0;
+}
+
+.btn-email {
+  background: var(--navy-mid);
+  border-color: var(--navy-mid);
+}
+
+.btn-email:hover {
+  background: var(--navy);
+  color: #fff;
 }
 
 .btn-max {
