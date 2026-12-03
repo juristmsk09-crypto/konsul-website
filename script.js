@@ -219,6 +219,7 @@ function buildCallbackModal() {
       <p class="eyebrow">Обратный звонок</p>
       <h2 id="callback-title">Перезвоните мне</h2>
       <p class="callback-lead">Оставьте имя и телефон — перезвоним в рабочее время и уточним задачу.</p>
+      <p class="callback-free">Первичная устная консультация 30 минут — бесплатно</p>
       <form class="callback-form" novalidate>
         <label>
           Имя

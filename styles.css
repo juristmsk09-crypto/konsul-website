@@ -353,7 +353,7 @@ body:has(.hero) .site-header:not(.is-scrolled) .menu-toggle span {
   inset: 0;
   background:
     linear-gradient(115deg, rgba(11, 31, 51, 0.45), rgba(11, 31, 51, 0.08)),
-    url("assets/emblem.svg?v=20261202a") 100% 46% / min(96vh, 880px) no-repeat,
+    url("assets/emblem.svg?v=20261203a") 100% 46% / min(96vh, 880px) no-repeat,
     radial-gradient(ellipse at 72% 28%, #2a4d73 0%, var(--navy) 58%);
   transform: scale(1.04);
   animation: heroDrift 18s ease-in-out infinite alternate;
@@ -2037,4 +2037,34 @@ body.callback-open .to-top {
     width: 2.5rem;
     height: 2.5rem;
   }
+}
+/* Free consultation note */
+.hero-free {
+  margin: 1.1rem 0 0;
+  color: var(--gold-soft);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aside-free {
+  margin: 0.7rem 0 1.1rem;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.callback-free {
+  margin: -0.3rem 0 1rem;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.contact-free {
+  margin: -0.4rem 0 1.4rem;
+  color: var(--gold-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
